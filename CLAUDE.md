@@ -2,7 +2,7 @@
 
 ## Co to je
 **wpview** je touch-first prohlížeč/editor fotek. Vyvíjí se pod značkou
-**Icenux**; publikuje se na npm jako `wpview` (bez scope), root komponenta `<WpView>`.
+**Icenux**; publikuje se na npm jako `icenux-wpview` (jméno `wpview` npm odmítl jako příliš podobné `iview`), root komponenta `<WpView>`.
 Je to **samostatný frontend plugin** — consumer (gallery) ho jen nainstaluje
 a napojí přes props/eventy. Kontrakt viz `CONTRACT.md`.
 

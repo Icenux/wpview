@@ -1,5 +1,5 @@
 {
-  "name": "wpview",
+  "name": "icenux-wpview",
   "version": "0.2.0",
   "description": "Touch-first photo viewer and editor for React: a standalone frontend plugin with no API calls",
   "license": "MIT",
@@ -41,7 +41,7 @@
   "scripts": {
     "dev": "vite --config playground/vite.config.ts",
     "build": "tsc -p tsconfig.build.json --emitDeclarationOnly && vite build",
-    "prepare": "npm run build",
+    "prepack": "npm run build",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
