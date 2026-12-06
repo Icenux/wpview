@@ -41,6 +41,34 @@ jobs:
       - name: Check the package entry points exist
         run: test -f dist/wpview.js && test -f dist/style.css && test -f dist/index.d.ts
 
+  # The packed tarball installs and resolves with Bun, the way a Bun project consumes it from npm.
+  bun:
+    name: bun install
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: oven-sh/setup-bun@v2
+      - run: npm ci
+      - name: Pack the package
+        run: npm pack --pack-destination "$RUNNER_TEMP"
+      - name: Install it into an empty Bun project
+        working-directory: ${{ runner.temp }}
+        run: |
+          mkdir consumer && cd consumer
+          bun init -y >/dev/null
+          bun add "$RUNNER_TEMP"/wpview-*.tgz react react-dom
+          cat > check.ts <<'TS'
+          import { WpView } from 'wpview';
+          if (typeof WpView !== 'function') throw new Error('WpView is not exported');
+          Bun.resolveSync('wpview/style.css', process.cwd());
+          console.log('wpview resolves under Bun', Bun.version);
+          TS
+          bun run check.ts
+
   audit:
     runs-on: ubuntu-latest
     steps:
