@@ -1,7 +1,7 @@
 # Publishes the package to npm when a GitHub release is published (tag = version, e.g. 0.2.0).
 # Authentication: npm Trusted Publishing (OIDC, no token; provenance is generated automatically).
-# Fallback for the very first publish, before a trusted publisher can be configured on npmjs.com:
-# the repository secret NPM_TOKEN (granular access token with publish rights); remove it afterwards.
+# The very first version (0.2.0) was published by hand, because a trusted publisher can only be set up
+# for a package that already exists. NPM_TOKEN is an optional fallback secret, normally not set.
 name: Publish to npm
 
 on:
@@ -28,12 +28,25 @@ jobs:
         run: |
           version="$(node -p "require('./package.json').version")"
           [ "$version" = "${GITHUB_REF_NAME#v}" ] || { echo "tag $GITHUB_REF_NAME != package.json $version"; exit 1; }
-      - run: npm ci
-      - run: npm test
+      # A version published by hand (e.g. the very first one) is not published again.
+      - name: Is this version already on npm?
+        id: npm
+        run: |
+          spec="$(node -p "const p=require('./package.json'); p.name + '@' + p.version")"
+          if npm view "$spec" version >/dev/null 2>&1; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::$spec is already on npm, nothing to publish"
+          fi
+      - if: steps.npm.outputs.published != 'true'
+        run: npm ci
+      - if: steps.npm.outputs.published != 'true'
+        run: npm test
       # `npm publish` builds dist/ through the `prepare` script.
       - name: Contents of the package
+        if: steps.npm.outputs.published != 'true'
         run: npm pack --dry-run
       - name: Publish
+        if: steps.npm.outputs.published != 'true'
         run: npm publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
