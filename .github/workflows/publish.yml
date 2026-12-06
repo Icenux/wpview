@@ -1,0 +1,39 @@
+# Publishes the package to npm when a GitHub release is published (tag = version, e.g. 0.2.0).
+# Authentication: npm Trusted Publishing (OIDC, no token; provenance is generated automatically).
+# Fallback for the very first publish, before a trusted publisher can be configured on npmjs.com:
+# the repository secret NPM_TOKEN (granular access token with publish rights); remove it afterwards.
+name: Publish to npm
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  id-token: write # OIDC token for npm Trusted Publishing
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: "https://registry.npmjs.org"
+          package-manager-cache: false # never use caching in release builds
+      - name: npm with Trusted Publishing support (>= 11.5.1)
+        run: npm install -g npm@^11.5.1
+      - name: Tag matches package.json version
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          [ "$version" = "${GITHUB_REF_NAME#v}" ] || { echo "tag $GITHUB_REF_NAME != package.json $version"; exit 1; }
+      - run: npm ci
+      - run: npm test
+      # `npm publish` builds dist/ through the `prepare` script.
+      - name: Contents of the package
+        run: npm pack --dry-run
+      - name: Publish
+        run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

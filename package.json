@@ -1,7 +1,25 @@
 {
-  "name": "@icenux/wpview",
-  "version": "0.1.1",
-  "description": "Touch-first prohlížeč/editor fotek — samostatný frontend plugin (Icenux)",
+  "name": "wpview",
+  "version": "0.2.0",
+  "description": "Touch-first photo viewer and editor for React: a standalone frontend plugin with no API calls",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Icenux/wpview.git"
+  },
+  "homepage": "https://github.com/Icenux/wpview#readme",
+  "bugs": {
+    "url": "https://github.com/Icenux/wpview/issues"
+  },
+  "keywords": [
+    "react",
+    "photo-viewer",
+    "image-editor",
+    "gallery",
+    "lightbox",
+    "touch",
+    "crop"
+  ],
   "type": "module",
   "main": "./dist/wpview.js",
   "module": "./dist/wpview.js",
@@ -14,7 +32,8 @@
     "./style.css": "./dist/style.css"
   },
   "files": [
-    "dist"
+    "dist",
+    "LICENSE"
   ],
   "sideEffects": [
     "**/*.css"
