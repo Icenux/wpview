@@ -1,5 +1,7 @@
 # wpview
 
+[![npm](https://img.shields.io/npm/v/icenux-wpview)](https://www.npmjs.com/package/icenux-wpview)
+
 Touch-first photo viewer and editor. A standalone frontend plugin with no API,
 no fetch and no permission logic. wpview emits intent (`onRate`, `onEdit`,
 `onDelete`, …) and the consumer owns the policy. See
@@ -12,21 +14,23 @@ removable tag chips, favorite.
 
 ## Installation
 
+The package is published on npm as **`icenux-wpview`** (the name `wpview` is not available on npm).
+
 ```bash
-npm install wpview
+npm install icenux-wpview
 # or
-bun add wpview
+bun add icenux-wpview
 # or
-pnpm add wpview
-yarn add wpview
+pnpm add icenux-wpview
+yarn add icenux-wpview
 ```
 
 `react` and `react-dom` (18 or 19) are peer dependencies; your app provides them.
 
 ```tsx
 import { useState } from 'react';
-import { WpView, type ViewerItem } from 'wpview';
-import 'wpview/style.css';
+import { WpView, type ViewerItem } from 'icenux-wpview';
+import 'icenux-wpview/style.css';
 
 const items: ViewerItem[] = [
   { id: '1', thumbSrc: '/thumbs/1.jpg', fullSrc: '/photos/1.jpg' },

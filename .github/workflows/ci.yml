@@ -60,12 +60,12 @@ jobs:
         run: |
           mkdir consumer && cd consumer
           bun init -y >/dev/null
-          bun add "$RUNNER_TEMP"/wpview-*.tgz react react-dom
+          bun add "$RUNNER_TEMP"/icenux-wpview-*.tgz react react-dom
           cat > check.ts <<'TS'
-          import { WpView } from 'wpview';
+          import { WpView } from 'icenux-wpview';
           if (typeof WpView !== 'function') throw new Error('WpView is not exported');
-          Bun.resolveSync('wpview/style.css', process.cwd());
-          console.log('wpview resolves under Bun', Bun.version);
+          Bun.resolveSync('icenux-wpview/style.css', process.cwd());
+          console.log('icenux-wpview resolves under Bun', Bun.version);
           TS
           bun run check.ts
 

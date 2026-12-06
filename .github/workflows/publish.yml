@@ -41,7 +41,7 @@ jobs:
         run: npm ci
       - if: steps.npm.outputs.published != 'true'
         run: npm test
-      # `npm publish` builds dist/ through the `prepare` script.
+      # `npm pack` / `npm publish` build dist/ through the `prepack` script.
       - name: Contents of the package
         if: steps.npm.outputs.published != 'true'
         run: npm pack --dry-run
