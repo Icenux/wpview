@@ -10,7 +10,9 @@ a napojí přes props/eventy. Kontrakt viz `CONTRACT.md`.
 - **Žádné API / `fetch` / axios / react-query.** wpview nekomunikuje se
   serverem. Data dostává v props, výsledky vrací v eventech.
 - **Žádná oprávnění, žádné potvrzování.** Nerozhoduje, jestli akce smí
-  proběhnout, ani nezobrazuje ConfirmDialog. To dělá consumer.
+  proběhnout, ani nezobrazuje ConfirmDialog. To dělá consumer. Jediná výjimka:
+  editor se smí zeptat „Zahodit změny?“ na vlastní neuložené úpravy (rozhodnutí
+  R-10 společné specifikace) — to není záměr posílaný ven.
 - **Žádný import z gallery/backendu.** Závislost jde jen jedním směrem:
   consumer → wpview.
 
@@ -53,6 +55,10 @@ contract/ → state,data (hooks) → view,gestures,present,edit → ui/ → WpVi
   převzato consumerem, wpview si to sám neřeší.
 - **Kontrakt:** `src/contract/types.ts` je source of truth, `CONTRACT.md` jeho
   zrcadlo. Měň oba spolu.
+- **Do repa jen veřejná dokumentace** (README, `CONTRACT.md`, CHANGELOG).
+  Interní dokumentace — společná specifikace prohlížeče pro web a Android,
+  návrhy, plány, rozhodnutí — se sem nepíše; je v interní dokumentaci
+  projektu mimo tento repozitář. Změna chování nebo UI = aktualizovat i ji.
 - **Zavírání má tři nezávislé cesty na `onClose`:** křížek (jen když je
   `onClose` dodaný), swipe/tažení dolů, Escape. **Ťuknutí na fotku** (bez
   tažení) schová/vrátí křížek + toolbar — nemá nic společného s zavíráním.
