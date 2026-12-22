@@ -41,10 +41,17 @@ jobs:
         run: npm ci
       - if: steps.npm.outputs.published != 'true'
         run: npm test
-      # `npm pack` / `npm publish` build dist/ through the `prepack` script.
+      # .npmrc sets ignore-scripts=true, so `prepack` does not run: build dist/ explicitly.
+      - if: steps.npm.outputs.published != 'true'
+        run: npm run build
       - name: Contents of the package
         if: steps.npm.outputs.published != 'true'
-        run: npm pack --dry-run
+        run: |
+          npm pack --dry-run --json > "$RUNNER_TEMP/pack.json"
+          for f in dist/wpview.js dist/style.css dist/index.d.ts; do
+            jq -e --arg f "$f" '.[0].files | map(.path) | index($f)' "$RUNNER_TEMP/pack.json" >/dev/null \
+              || { echo "::error::$f is missing from the package"; exit 1; }
+          done
       - name: Publish
         if: steps.npm.outputs.published != 'true'
         run: npm publish

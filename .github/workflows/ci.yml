@@ -53,6 +53,8 @@ jobs:
           cache: npm
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
       - run: npm ci
+      # .npmrc sets ignore-scripts=true, so `prepack` does not run: build dist/ explicitly.
+      - run: npm run build
       - name: Pack the package
         run: npm pack --pack-destination "$RUNNER_TEMP"
       - name: Install it into an empty Bun project
