@@ -6,3 +6,6 @@ coverage/
 .env
 .env.*
 !.env.example
+
+# lokální instrukce pro AI asistenta
+CLAUDE.md
