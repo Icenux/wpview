@@ -1,7 +1,7 @@
 import type { ItemState, ViewerItem } from '@wpview';
 
-// Mock data inspirovaná reálným tvarem gallery `Photo` (viz gallery
-// frontend/src/types/api.ts) — EXIF-like meta, různé poměry stran. wpview sám
+// Mock data inspirovaná reálným tvarem `Photo` z consumeru gallery
+// — EXIF-like meta, různé poměry stran. wpview sám
 // žádné API nezná, tohle je jen dev harness proti mock datům (žádný backend).
 
 const COLORS = ['#264653', '#2a9d8f', '#e9c46a', '#f4a261', '#e76f51', '#6d597a', '#355070', '#b56576'];
