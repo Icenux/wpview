@@ -1,0 +1,28 @@
+# Hooks: `pre-commit install --hook-type pre-commit --hook-type pre-push`
+default_stages: [pre-commit]
+repos:
+  - repo: local
+    hooks:
+      # Scans the commits about to be pushed for secrets; needs repo-doctor in PATH.
+      - id: repo-doctor-guard
+        name: repo-doctor guard (secrets before push)
+        entry: repo-doctor guard
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: 2ca41cc1372d1e939a6a879f18cdc19fc1cac1ce # frozen: v8.30.0
+    hooks:
+      - id: gitleaks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: ['--maxkb=1024']
+      - id: check-merge-conflict
+      - id: detect-private-key
+      - id: end-of-file-fixer
+        exclude: ^tests/fixtures/ # byte-exact test data
+      - id: trailing-whitespace
+        args: ['--markdown-linebreak-ext=md']
