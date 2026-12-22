@@ -16,6 +16,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 - `.nvmrc` with the Node.js version used for development (24).
 - pre-commit hooks: secret scanning before commit (gitleaks) and before push (repo-doctor guard).
 - `SECURITY.md` and this changelog.
+- `.npmrc` with `ignore-scripts=true`: dependency install scripts do not run; CI and the publish
+  workflow build `dist/` explicitly and check the package contents.
 
 ## [0.2.0] - 2026-12-06
 
