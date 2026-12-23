@@ -68,4 +68,5 @@ provenance.
 
 ## License
 
-[MIT](./LICENSE)
+[PolyForm Noncommercial 1.0.0](./LICENSE): free for noncommercial use; commercial use is not allowed.
+Versions up to and including 0.2.0 were released under the MIT license and stay under it.

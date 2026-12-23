@@ -8,6 +8,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- License changed from MIT to PolyForm Noncommercial 1.0.0, the same as wpview-android: commercial
+  use is not allowed. Versions up to and including 0.2.0 stay under MIT.
 - GitHub Actions are pinned to commit SHAs.
 - Development dependencies updated.
 
