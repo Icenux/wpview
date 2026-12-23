@@ -2,7 +2,7 @@
   "name": "icenux-wpview",
   "version": "0.2.0",
   "description": "Touch-first photo viewer and editor for React: a standalone frontend plugin with no API calls",
-  "license": "MIT",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Icenux/wpview.git"
