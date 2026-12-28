@@ -13,10 +13,11 @@ updates:
       minor-and-patch:
         update-types: [minor, patch]
     ignore:
-      # TS 7.0 needs the typescript/@typescript/typescript6 alias, which npm 10 (Node 22) cannot install.
-      # Wait for TS 7.1 (new API, typescript-eslint support) and remove this block then.
+      # typescript-eslint requires typescript <6.1.0, so npm ci fails (ERESOLVE) with any TS 7.
+      # Remove this block once its peer range allows TS 7 without TS 6 installed:
+      # https://github.com/typescript-eslint/typescript-eslint/issues/13496
       - dependency-name: typescript
-        versions: ["7.0.x"]
+        versions: [">=6.1.0"]
 
   - package-ecosystem: github-actions
     directory: /
